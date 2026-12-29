@@ -137,37 +137,7 @@ export async function getPastPrograms(limit = 20) {
   `, { limit })
 }
 
-// ── FAQ ───────────────────────────────────────────────
-/** @public Reserved for the Phase 8 chatbot */
-export async function getFAQ() {
-  return sanityClient.fetch(`
-    *[_type == "faqEntry" && isPublished == true]
-    | order(category asc, order asc) {
-      _id,
-      question,
-      answer,
-      category,
-      order
-    }
-  `)
-}
-
-/** @public Reserved for the Phase 8 chatbot */
-export async function getChatbotFAQ() {
-  // Only entries flagged for chatbot inclusion
-  return sanityClient.fetch(`
-    *[_type == "faqEntry"
-      && isPublished == true
-      && includeInChatbot == true]
-    | order(category asc, order asc) {
-      question,
-      answer,
-      category
-    }
-  `)
-}
-
-// ── Org Info (for chatbot context) ───────────────────
+// ── Org Info ───────────────────
 export async function getOrgInfo() {
   return sanityClient.fetch(`
     *[_type == "orgInfo"][0] {
@@ -178,8 +148,6 @@ export async function getOrgInfo() {
       futurePlans,
       denomination,
       nonprofitStatus,
-      chatbotPersonality,
-      chatbotBoundaries,
       "resources": resources[isPublic != false && defined(file.asset)] {
         _key,
         label,
@@ -191,7 +159,7 @@ export async function getOrgInfo() {
   `)
 }
 
-// ── Timeline Events (for chatbot context) ───────────────────
+// ── Timeline Events ───────────────────
 export async function getTimelineEvents() {
   return sanityClient.fetch(`
     *[_type == "timelineEvent"]
