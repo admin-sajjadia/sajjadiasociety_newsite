@@ -5,7 +5,6 @@ import StyledText from "@/components/StyledText";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { siteConfig } from "@/data/contentCollectionDataFetching";
 import HomeNewsEvents from "@/components/HomeNewsEvents.astro";
-import GivingCards from "@/components/GivingCards.astro";
 import HomeMosque from "@/components/HomeMosque.astro";
 import InstallPrompt from "@/components/InstallPrompt.astro";
 import { Clock } from "lucide-react";
@@ -42,10 +41,6 @@ if (prayerConfig?.useAladhanApi) {
   }
 }
 
-const manualTimes = prayerConfig?.manualOverride;
-const jummah = prayerConfig?.jummahDetails;
-const isFriday = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", weekday: "short" }).format(new Date()) === "Fri";
-
 function formatTime(time: string | undefined): string {
   if (!time) return "—";
   const [h = 0, m = 0] = time.split(":").map(Number);
@@ -55,12 +50,12 @@ function formatTime(time: string | undefined): string {
 }
 
 const displayTimes = [
-  { name: "Fajr",    time: prayerTimes?.Fajr    ?? manualTimes?.fajr },
-  { name: "Sunrise", time: prayerTimes?.Sunrise  ?? manualTimes?.sunrise },
-  { name: "Zohr",    time: prayerTimes?.Dhuhr    ?? manualTimes?.zohr },
-  { name: "Asr",     time: prayerTimes?.Asr      ?? manualTimes?.asr },
-  { name: "Maghrib", time: prayerTimes?.Maghrib  ?? manualTimes?.maghrib },
-  { name: "Isha",    time: prayerTimes?.Isha     ?? manualTimes?.isha },
+  { name: "Fajr",    time: prayerTimes?.Fajr    ?? "—" },
+  { name: "Sunrise", time: prayerTimes?.Sunrise  ?? "—" },
+  { name: "Zohr",    time: prayerTimes?.Dhuhr    ?? "—" },
+  { name: "Asr",     time: prayerTimes?.Asr      ?? "—" },
+  { name: "Maghrib", time: prayerTimes?.Maghrib  ?? "—" },
+  { name: "Isha",    time: prayerTimes?.Isha     ?? "—" },
 ];
 
 const hero = siteConfig?.data.body?.hero;
@@ -148,24 +143,6 @@ const todayLabel = new Date().toLocaleDateString("en-US", {
             </div>
           ))}
         </div>
-
-        <!-- Jummah row — Fridays only -->
-        {isFriday && jummah && (
-          <div class="mt-3 rounded-xl bg-white/10 px-4 py-3">
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <p class="text-white text-sm font-semibold">Jummah Prayer Today</p>
-              <p class="text-white/80 text-sm">
-                Azaan: <span class="text-white font-semibold">{jummah.azaanTime}</span>
-                &nbsp;·&nbsp;
-                Khutba: <span class="text-white font-semibold">{jummah.khutbaTime}</span>
-                {jummah.location && <>&nbsp;·&nbsp;<span class="text-white/60">{jummah.location}</span></>}
-              </p>
-              {jummah.additionalInfo && (
-                <p class="text-white/40 text-xs italic">{jummah.additionalInfo}</p>
-              )}
-            </div>
-          </div>
-        )}
 
       </div>
       <!-- end prayer card -->

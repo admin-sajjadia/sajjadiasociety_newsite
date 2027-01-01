@@ -29,8 +29,6 @@ export async function getPrayerTimesConfig() {
       useAladhanApi,
       calculationMethod,
       location,
-      manualOverride,
-      jummahDetails,
       notes
     }
   `)
